@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personal Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #333;
+    }
+    .fade-in {
+      animation: fadeIn 1s ease-in-out forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card {
+      background: #f9f9f9;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .skill-bar {
+      height: 10px;
+      background: #ddd;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #7c3aed);
+      transition: width 2s ease;
+      width: 0;
+    }
+    .social-link {
+      display: inline-block;
+      margin: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: #4f46e5;
+      color: white;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+    .social-link:hover {
+      background: #7c3aed;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      border-left: 4px solid #7c3aed;
+      margin-top: 2rem;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+      padding-left: 1.5rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 0.5rem;
+      width: 1rem;
+      height: 1rem;
+      background: #7c3aed;
+      border-radius: 50%;
+      border: 3px solid white;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Header -->
+  <header class="bg-gray-100 p-6 shadow-md">
+    <nav class="flex justify-between items-center max-w-7xl mx-auto">
+      <h1 class="text-2xl font-bold text-gray-800">My Portfolio</h1>
+      <ul class="hidden md:flex space-x-6">
+        <li><a href="#about" class="text-gray-600 hover:text-indigo-600 transition">About</a></li>
+        <li><a href="#education" class="text-gray-600 hover:text-indigo-600 transition">Education</a></li>
+        <li><a href="#journey" class="text-gray-600 hover:text-indigo-600 transition">Journey</a></li>
+        <li><a href="#skills" class="text-gray-600 hover:text-indigo-600 transition">Skills</a></li>
+        <li><a href="#projects" class="text-gray-600 hover:text-indigo-600 transition">Projects</a></li>
+        <li><a href="#links" class="text-gray-600 hover:text-indigo-600 transition">Links</a></li>
+      </ul>
+      <button id="menu-toggle" class="md:hidden text-xl text-gray-600">☰</button>
+    </nav>
+    <div id="mobile-menu" class="md:hidden hidden mt-4 bg-gray-100 p-4 rounded-md shadow">
+      <a href="#about" class="block py-2 text-gray-600 hover:text-indigo-600">About</a>
+      <a href="#education" class="block py-2 text-gray-600 hover:text-indigo-600">Education</a>
+      <a href="#journey" class="block py-2 text-gray-600 hover:text-indigo-600">Journey</a>
+      <a href="#skills" class="block py-2 text-gray-600 hover:text-indigo-600">Skills</a>
+      <a href="#projects" class="block py-2 text-gray-600 hover:text-indigo-600">Projects</a>
+      <a href="#links" class="block py-2 text-gray-600 hover:text-indigo-600">Links</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="text-center py-16 bg-white">
+    <div class="max-w-4xl mx-auto fade-in">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4 text-gray-800">Asmaa Nasr Elden</h1>
+      <p class="text-lg md:text-xl mb-8 text-gray-600"> Computer Engineering Student | passionate About Web Development & Ai, Machine Learning</p>
+      <img src="img/img asmaa2.jpg" alt="Professional portrait of a young female engineering student with a confident smile, wearing a simple blouse, background with soft studio lighting, neutral tones, and subtle shadow highlights" class="mx-auto rounded-full shadow-lg w-48 h-48 object-cover" onload="this.style.display='block';" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <div class="fallback text-center text-gray-500 hidden">Profile Image Placeholder</div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800">About Me</h2>
+      <div class="flex flex-col md:flex-row items-center md:space-x-8">
+        <div class="md:w-1/2 mb-8 md:mb-0 fade-in">
+          <img src="img/asmaa3.jpg" alt="Young woman engineering student studying at a clean desk with laptop displaying code, books on algorithms and database design, sunny window view of Cairo cityscape in background, organized and motivational atmosphere" class="rounded-lg shadow-md w-full" onload="this.style.display='block';" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="fallback text-center text-gray-500 hidden">About Me Image Placeholder</div>
+        </div>
+        <div class="md:w-1/2 md:text-left text-center">
+          <p class="text-lg mb-4 text-gray-700">
+        I am Asmaa 
+A Computer Engineering student specializing in AI, with solid experience in Front-End Development and a growing interest in Back-End technologies 
+I am passionate about becoming a skilled  Full Stack Developer, building modern, responsive, and user-focused web applications
+            
+           </p>
+          <p class="text-lg text-gray-700">
+            My journey started with a passion for technology, and I am always eager to learn and tackle new challenges. This portfolio reflects my growth and the projects I have built from the ground up.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Languages Section -->
+  <section id="education" class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">Education & Languages</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="fade-in">
+          <h3 class="text-2xl font-semibold mb-6 text-gray-800">Education</h3>
+          <div class="card p-6 mb-4">
+            <h4 class="text-xl font-semibold mb-2">Bachelor's in Computer Engineering</h4>
+            <p class="text-gray-500">May </p>
+            <p class="text-gray-600 mb-1"> University, Cairo, Egypt</p>
+             <p class="text-gray-600 mt-2">Specialized in Artificial Intelligence, focusing on machine learning algorithms and data-driven solutions.</p>
+            <img src="img/may .jpg" alt="Iconic image of Cairo University campus with modern engineering buildings, students walking between classes, library visible in the background, bright sunny day" class="w-full mt-4 rounded" onload="this.style.display='block';" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="fallback text-center text-gray-500 hidden">Education Image Placeholder</div>
+          </div>
+        </div>
+        <div class="fade-in">
+          <h3 class="text-2xl font-semibold mb-6 text-gray-800">Languages</h3>
+          <div class="space-y-4">
+            <div class="card p-6">
+              <h4 class="text-xl font-semibold mb-2">Arabic</h4>
+              <p class="text-gray-600">Native proficiency - Speak, read, write, and understand fluently as a native speaker.</p>
+              <div class="skill-bar">
+                <div class="skill-fill" id="arabic-lang"></div>
+              </div>
+              <span class="text-sm text-gray-500">100%</span>
+            </div>
+            <div class="card p-6">
+              <h4 class="text-xl font-semibold mb-2">English</h4>
+              <p class="text-gray-600">Advanced proficiency - Comprehensive skills in professional, academic, and technical contexts.</p>
+              <div class="skill-bar">
+                <div class="skill-fill" id="english-lang"></div>
+              </div>
+              <span class="text-sm text-gray-500">90%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey Section -->
+  <section id="journey" class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">My Journey</h2>
+      <div class="timeline">
+        <div class="timeline-item fade-in">
+          <h3 class="text-xl font-semibold mb-2">Started from Scratch</h3>
+          <p>Learned coding basics with passion and zero prior experience.</p>
+        </div>
+        <div class="timeline-item fade-in">
+          <h3 class="text-xl font-semibold mb-2">Built First Projects</h3>
+          <p>Created interactive websites using pure HTML, CSS, and JavaScript.</p>
+        </div>
+        <div class="timeline-item fade-in">
+          <h3 class="text-xl font-semibold mb-2">Continuous Learning</h3>
+          <p>Always pushing boundaries with new frameworks and designs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">Core Skills</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card p-6 text-center fade-in">
+          <h3 class="text-xl font-semibold mb-4 text-gray-800">HTML & CSS</h3>
+          <p class="text-gray-600 mb-4">Mastery in creating responsive web designs</p>
+          <div class="skill-bar">
+            <div class="skill-fill" id="html-css"></div>
+          </div>
+          <span class="text-sm text-gray-500">95%</span>
+        </div>
+        <div class="card p-6 text-center fade-in">
+          <h3 class="text-xl font-semibold mb-4 text-gray-800">JavaScript</h3>
+          <p class="text-gray-600 mb-4">Interactive and dynamic web applications</p>
+          <div class="skill-bar">
+            <div class="skill-fill" id="js"></div>
+          </div>
+          <span class="text-sm text-gray-500">90%</span>
+        </div>
+        <div class="card p-6 text-center fade-in">
+          <h3 class="text-xl font-semibold mb-4 text-gray-800">AI & Machine Learning</h3>
+          <p class="text-gray-600 mb-4">Specialization in AI algorithms and models</p>
+          <div class="skill-bar">
+            <div class="skill-fill" id="ai"></div>
+          </div>
+          <span class="text-sm text-gray-500">85%</span>
+        </div>
+        <div class="card p-6 text-center fade-in">
+          <h3 class="text-xl font-semibold mb-4 text-gray-800">Data Structures</h3>
+          <p class="text-gray-600 mb-4">Strong foundation in efficient algorithms</p>
+          <div class="skill-bar">
+            <div class="skill-fill" id="data-structures"></div>
+          </div>
+          <span class="text-sm text-gray-500">88%</span>
+        </div>
+        <div class="card p-6 text-center fade-in">
+          <h3 class="text-xl font-semibold mb-4 text-gray-800">Databases</h3>
+          <p class="text-gray-600 mb-4">Designing and managing relational and NoSQL databases</p>
+          <div class="skill-bar">
+            <div class="skill-fill" id="databases"></div>
+          </div>
+          <span class="text-sm text-gray-500">82%</span>
+        </div>
+        <div class="card p-6 text-center fade-in">
+          <h3 class="text-xl font-semibold mb-4 text-gray-800">Python</h3>
+          <p class="text-gray-600 mb-4">Versatile scripting and development</p>
+          <div class="skill-bar">
+            <div class="skill-fill" id="python"></div>
+          </div>
+          <span class="text-sm text-gray-500">90%</span>
+        </div>
+      </div>
+      <h3 class="text-3xl font-bold mt-16 mb-8 text-center text-gray-800">Soft Skills</h3>
+      <div class="grid md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+        <div class="card p-6 text-center fade-in">
+          <h4 class="font-semibold mb-2">Creativity</h4>
+          <p>Thinking outside the box</p>
+        </div>
+        <div class="card p-6 text-center fade-in">
+          <h4 class="font-semibold mb-2">Problem Solving</h4>
+          <p>Efficient solutions</p>
+        </div>
+        <div class="card p-6 text-center fade-in">
+          <h4 class="font-semibold mb-2">Adaptability</h4>
+          <p>Quick learner</p>
+        </div>
+        <div class="card p-6 text-center fade-in">
+          <h4 class="font-semibold mb-2">Teamwork</h4>
+          <p>Collaborative mindset</p>
+        </div>
+      </div>
+    </div>
+
+     
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">Projects</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card p-6 fade-in">
+          <img src="img/project.jpg" alt="Screenshot of a modern responsive website layout showing homepage with navigation menu, hero banner, featured sections, optimized for both desktop and mobile views in clean blue and white color scheme" class="w-full h-48 object-cover rounded-lg mb-4" onload="this.style.display='block';" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="fallback h-48 bg-gray-200 flex items-center justify-center text-gray-500 hidden">Project Image Placeholder</div>
+          <h3 class="text-xl font-semibold mb-2">HTML & CSS Website</h3>
+          <p class="text-gray-600 mb-4">A responsive website built with semantic HTML and modern CSS techniques.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-sm">HTML</span>
+            <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-sm">CSS</span>
+          </div>
+        </div>
+        <div class="card p-6 fade-in">
+          <img src="https://placehold.co/400x300" alt="Interactive JavaScript web app interface with dynamic content, buttons, and animations" class="w-full h-48 object-cover rounded-lg mb-4" onload="this.style.display='block';" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="fallback h-48 bg-gray-200 flex items-center justify-center text-gray-500 hidden">Project Image Placeholder</div>
+          <h3 class="text-xl font-semibold mb-2">JavaScript Interactive App</h3>
+          <p class="text-gray-600 mb-4">An interactive web application demonstrating DOM manipulation and event handling.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-sm">JavaScript</span>
+          </div>
+        </div>
+        <div class="card p-6 fade-in">
+          <img src="https://placehold.co/400x300" alt="Combined project using HTML, CSS, and JavaScript to create a full-featured website" class="w-full h-48 object-cover rounded-lg mb-4" onload="this.style.display='block';" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="fallback h-48 bg-gray-200 flex items-center justify-center text-gray-500 hidden">Project Image Placeholder</div>
+          <h3 class="text-xl font-semibold mb-2">Full Frontend Project</h3>
+          <p class="text-gray-600 mb-4">A complete frontend project integrating HTML, CSS, and JavaScript for a seamless user experience.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-sm">HTML</span>
+            <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-sm">CSS</span>
+            <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-sm">JavaScript</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Links Section -->
+  <section id="links" class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8 text-gray-800">Connect With Me</h2>
+      <p class="text-lg mb-8 text-gray-600">Find me on social media and professional platforms</p>
+      <div class="flex justify-center flex-wrap">
+        <a href=" https://www.linkedin.com/in/asmaa-elsadeny-831032374?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" class="social-link" title="LinkedIn Profile">LinkedIn</a>
+        <a href="https://github.com/asmaaelsadeny51-crypto/depi_final" class="social-link" title="GitHub Repository">GitHub</a>
+        <a href=" https://x.com/asmaaelsadney?s=11" class="social-link" title="Twitter Account">Twitter</a>
+        <a href="https://www.facebook.com/share/16HPQgMmru/?mibextid=wwXIfr" class="social-link" title="Facebook Profile">Facebook</a>
+        <a href=" https://www.instagram.com/asmaaelsadney?igsh=ejNsbHFrZGwwYzk2&utm_source=qr" class="social-link" title="Instagram">Instagram</a>
+        <a href="asmaaelsadeny51@gmail.com" class="social-link" title="Email Contact">Email</a>
+      </div>
+      <p class="mt-8 text-gray-500">Feel free to reach out for collaborations or opportunities!</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 py-6 text-center">
+    <p class="text-gray-600">© 2023 My Portfolio. Built with passion and code.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Menu toggle
+    document.getElementById('menu-toggle').addEventListener('click', function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Skill bars animation on scroll
+    const skillBars = [
+      { id: 'html-css', width: 95 },
+      { id: 'js', width: 90 },
+      { id: 'ai', width: 85 },
+      { id: 'data-structures', width: 88 },
+      { id: 'databases', width: 82 },
+      { id: 'python', width: 90 },
+      { id: 'arabic-lang', width: 100 },
+      { id: 'english-lang', width: 90 }
+    ];
+    let animated = false;
+    window.addEventListener('scroll', function () {
+      if (!animated && window.scrollY > 400) {
+        animated = true;
+        skillBars.forEach((skill) => {
+          document.getElementById(skill.id).style.width = skill.width + '%';
+        });
+      }
+    });
+
+    // Smooth scroll to sections
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Fade in on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+        }
+      });
+    });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+</content>
+</create_file>
